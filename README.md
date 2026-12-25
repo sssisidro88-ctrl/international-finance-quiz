@@ -26,7 +26,7 @@
 - **先搜本站题库**：每次提问都会用本地算法匹配相关题，点“练这题”可直接进入练习；
 - **联网搜索**：调用 [OpenRouter](https://openrouter.ai) 的 Chat Completions API，并使用其 `web` 搜索插件检索网页；
 - **带来源的回答**：显示 Markdown 回答、参考来源链接，以及本次模型的用量信息；
-- **多种模型**：默认 `google/gemini-3.1-flash-lite`，可在设置中更换为其他 OpenRouter 对话模型；
+- **多种模型**：默认 `google/gemini-3.1-flash-lite`；选项中包含 **DeepSeek**（`deepseek/deepseek-v4.1-flash-1214`、`deepseek/deepseek-v4-pro-0813`、`deepseek/deepseek-chat`）以及 OpenAI、Gemini 等，也可手动输入其他 OpenRouter 模型 ID；
 - **降级模式**：关闭“联网搜索”后只让模型凭已有知识回答，不产生搜索费用；
 - **最近搜索**：保存在浏览器本地，可一键重问。
 

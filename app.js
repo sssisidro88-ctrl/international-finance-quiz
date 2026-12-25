@@ -48,7 +48,10 @@
     { id: 'google/gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash Lite · 默认，速度快、成本低' },
     { id: 'openai/gpt-4o-mini', label: 'GPT-4o mini · 经典低价' },
     { id: 'openai/gpt-5-mini', label: 'GPT-5 mini · 推理更稳' },
-    { id: 'openai/gpt-5.2', label: 'GPT-5.2 · 高质量，费用更高' }
+    { id: 'openai/gpt-5.2', label: 'GPT-5.2 · 高质量，费用更高' },
+    { id: 'deepseek/deepseek-v4.1-flash-1214', label: 'DeepSeek V4.1 Flash · 中文强、速度快、性价比高' },
+    { id: 'deepseek/deepseek-v4-pro-0813', label: 'DeepSeek V4 Pro · 深度推理，费用更高' },
+    { id: 'deepseek/deepseek-chat', label: 'DeepSeek V3 · 经典稳定' }
   ];
   const AI_SUGGESTIONS = [
     '布雷顿森林体系与金币本位制的固定汇率制有什么区别？',
@@ -1042,7 +1045,7 @@
             <label for="ai-model-input">模型 ID</label>
             <input class="ai-input" id="ai-model-input" type="text" spellcheck="false" value="${escapeAttr(aiConfig.model)}" list="ai-model-list" placeholder="${AI_DEFAULT_MODEL}">
             <datalist id="ai-model-list">${AI_MODEL_OPTIONS.map(m => `<option value="${escapeAttr(m.id)}">${escapeHtml(m.label)}</option>`).join('')}</datalist>
-            <p class="ai-field-help">可从建议中选，也可以输入 OpenRouter 上任意对话模型 ID。默认模型便宜够用；若提示模型不可用，改回默认即可。</p>
+            <p class="ai-field-help">可选 Gemini、OpenAI、DeepSeek 等模型，也可以输入 OpenRouter 上任意对话模型 ID。默认模型便宜够用；若提示模型不可用，改回默认即可。</p>
           </div>
           <div class="ai-field">
             <label for="ai-results-input">每轮最多带入几条搜索结果</label>
