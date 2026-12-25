@@ -990,7 +990,7 @@
           </div>
           <aside class="ai-status ${hasKey ? 'ready' : 'empty'}">
             <span class="ai-orb" aria-hidden="true">✦</span>
-            <div class="ai-status-text"><strong>${hasKey ? 'AI 已配置' : '尚未配置 API Key'}</strong><span id="ai-status-detail">${hasKey ? escapeHtml(aiConfig.model) + ' · ' + (aiConfig.web ? '联网搜索已开启' : '仅模型知识') : '填入 OpenRouter Key 后即可联网提问'}</span></div>
+            <div class="ai-status-text"><strong>${hasKey ? 'AI 已配置' : '尚未配置 API Key'}</strong><span id="ai-status-detail">${hasKey ? escapeHtml(aiConfig.model) + ' · ' + (aiConfig.web ? '联网搜索已开启' : '仅模型知识') : '填入 Key 后即可联网提问'}</span></div>
             <button class="btn btn-sm ${hasKey ? 'btn-ghost-light' : 'btn-gold'}" type="button" data-action="ai-settings">${hasKey ? '设置' : '配置 Key'}</button>
           </aside>
         </header>
