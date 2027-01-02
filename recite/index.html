@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#104c43">
+  <meta name="description" content="国际金融名词解释与简答、论述、计算题背诵室。大字号、问答遮挡、关键词、自评进度，离线可用。">
+  <title>国际金融 · 背诵室｜名词解释与答题</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#cardArea">跳到背诵卡片</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">背</span>
+        <div><strong>国际金融 · 背诵室</strong><small>名词解释 · 简答 · 论述 · 计算口诀</small></div>
+      </div>
+      <div class="top-actions">
+        <div class="font-control" role="group" aria-label="调整正文字号">
+          <span>字号</span>
+          <button type="button" id="fontDown" aria-label="减小字号">A−</button>
+          <output id="fontLabel" aria-live="polite">大 · 28</output>
+          <button type="button" id="fontUp" aria-label="增大字号">A＋</button>
+        </div>
+        <button type="button" class="top-btn" id="showAllBtn" aria-pressed="false">显示全部答案</button>
+        <button type="button" class="top-btn gold" id="shuffleBtn" aria-pressed="false">随机抽背</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="筛选和背诵进度">
+      <section class="panel progress-panel">
+        <div class="panel-title-row"><div><span class="eyebrow">YOUR PROGRESS</span><h2>背诵进度</h2></div><button type="button" class="text-btn" id="resetBtn">重置</button></div>
+        <div class="progress-number"><strong id="masteredCount">0</strong><span>/ <b id="totalCount">0</b> 已掌握</span></div>
+        <div class="progress-track" role="progressbar" aria-label="已掌握卡片比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><span id="progressBar"></span></div>
+        <div class="progress-legend"><span>再背 <b id="reviewCount">0</b></span><span>未标记 <b id="newCount">0</b></span><span>收藏 <b id="favCount">0</b></span></div>
+      </section>
+
+      <section class="panel">
+        <span class="eyebrow">CARD TYPE</span><h2>题型</h2>
+        <div id="kindTabs" class="filter-list kind-tabs" role="group" aria-label="按题型筛选"></div>
+      </section>
+
+      <section class="panel">
+        <span class="eyebrow">CHAPTERS</span><h2>章节</h2>
+        <div id="categoryList" class="filter-list category-list" role="group" aria-label="按章节筛选"></div>
+      </section>
+
+      <section class="panel">
+        <span class="eyebrow">STATUS</span><h2>掌握状态</h2>
+        <div id="statusFilters" class="status-filters" role="group" aria-label="按掌握状态筛选"></div>
+      </section>
+
+      <section class="panel search-panel">
+        <label for="searchInput"><span class="eyebrow">SEARCH</span><h2>搜索关键词</h2></label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="如：特里芬、SDR、BSI、折算风险…" autocomplete="off" spellcheck="false"></div>
+        <p class="search-hint" id="searchHint">可搜索名词、题干、答案关键词。</p>
+      </section>
+
+      <div class="privacy-note"><span aria-hidden="true">✦</span><p>进度和收藏只保存在当前浏览器，不上传。换浏览器不会自动同步。</p></div>
+    </aside>
+
+    <section class="study" id="cardArea" aria-label="背诵卡片">
+      <div class="study-head">
+        <div>
+          <span class="eyebrow">RECITE · RETRIEVE · REPEAT</span>
+          <h1>先回忆，再核对，<em>反复背。</em></h1>
+          <p>先自己口头作答，再看参考答案。会了就标“已掌握”，卡住就标“还要再背”。</p>
+        </div>
+        <div class="study-tools"><span id="resultSummary" class="result-summary"></span></div>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <strong>没有符合条件的卡片</strong>
+        <p>换个关键词，或清空当前筛选。</p>
+        <button type="button" class="primary-btn" id="clearFiltersBtn">清空筛选</button>
+      </div>
+
+      <article id="flashcard" class="flashcard" tabindex="-1" aria-labelledby="cardQuestion">
+        <header class="card-top">
+          <div class="card-badges"><span id="cardKind" class="badge kind-badge"></span><span id="cardCategory" class="badge category-badge"></span><span id="cardStateBadge" class="badge state-badge" hidden></span></div>
+          <div class="card-position"><span id="cardPosition">—</span></div>
+        </header>
+
+        <div class="question-area">
+          <p class="card-caption" id="cardCaption">请先回忆并口头作答</p>
+          <h2 id="cardQuestion" class="card-question"></h2>
+          <p id="cardClarify" class="card-clarify" hidden></p>
+        </div>
+
+        <div id="answerMask" class="answer-mask">
+          <div class="mask-icon" aria-hidden="true">?</div>
+          <p>答案已遮住，先自己在脑子里过一遍</p>
+          <button type="button" class="reveal-btn" id="revealBtn"><span>点击显示参考答案</span><kbd>空格</kbd></button>
+        </div>
+
+        <div id="answerArea" class="answer-area" hidden>
+          <div class="answer-divider"><span>参考答案</span></div>
+          <ol id="answerList" class="answer-list"></ol>
+          <div id="keywordWrap" class="keyword-wrap"><span class="keyword-title">必背关键词</span><div id="keywordChips" class="keyword-chips"></div></div>
+          <div id="tipBox" class="tip-box" hidden><span class="tip-icon" aria-hidden="true">!</span><div><strong>记忆提示 / 易错点</strong><p id="tipText"></p></div></div>
+        </div>
+
+        <footer class="card-actions">
+          <button type="button" class="nav-btn" id="prevBtn">← <span>上一张</span></button>
+          <div class="rating-buttons">
+            <button type="button" class="rate-btn review-btn" id="reviewBtn"><span>↻ 还要再背</span><kbd>1</kbd></button>
+            <button type="button" class="rate-btn mastered-btn" id="masteredBtn"><span>✓ 已掌握</span><kbd>2</kbd></button>
+            <button type="button" class="rate-btn fav-btn" id="favBtn" aria-pressed="false"><span id="favBtnText">☆ 收藏</span><kbd>F</kbd></button>
+          </div>
+          <button type="button" class="nav-btn" id="nextBtn"><span>下一张</span> →</button>
+        </footer>
+      </article>
+
+      <details class="outline" id="outline">
+        <summary><span><span class="eyebrow">CARD INDEX</span>展开当前筛选的卡片目录</span><span class="outline-count" id="outlineCount"></span></summary>
+        <div id="outlineList" class="outline-list"></div>
+      </details>
+
+      <div class="shortcut-bar" aria-label="键盘快捷键">
+        <span><kbd>←</kbd><kbd>→</kbd> 上一张 / 下一张</span>
+        <span><kbd>空格</kbd> 显示 / 遮住答案</span>
+        <span><kbd>1</kbd> 还要再背</span>
+        <span><kbd>2</kbd> 已掌握</span>
+        <span><kbd>F</kbd> 收藏</span>
+      </div>
+
+      <footer class="site-footer">
+        <p><strong>内容来源：</strong>本项目《5天自学讲义》与《全考点覆盖模拟卷·答案与解析》整理，供国际金融课程期末复习使用；若与任课老师课件、教材口径不同，以老师要求为准。</p>
+        <p>本页不联网、不收集数据。想清空记录可点左侧“重置”。</p>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">请启用 JavaScript 后使用背诵卡片。</div></noscript>
+  <script src="data-terms.js"></script>
+  <script src="data-answers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
